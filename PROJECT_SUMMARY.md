@@ -17,7 +17,7 @@ This is a complete, production-ready Java desktop application implementing a Los
 - ✅ **Main Application** (`LostFoundApp.java`) - Entry point with connection testing
 - ✅ **6 DAO Classes** - Complete CRUD operations with PreparedStatements
 - ✅ **6 Model Classes** - POJOs representing database entities
-- ✅ **15+ UI Classes** - Complete Swing interface with forms and dialogs
+- ✅ **17+ UI Classes** - Complete Swing interface with forms and dialogs including update functionality
 - ✅ **Database Utilities** (`DBConnection.java`) - Configuration-based connection management
 
 ### 3. Security & Best Practices
@@ -52,6 +52,8 @@ This is a complete, production-ready Java desktop application implementing a Los
 ### Item Management
 - Add lost items with detailed information
 - Add found items with location and date
+- Update own items (name, category, location, date)
+- Authorization-protected updates (users can only update their own items)
 - Advanced search and filtering
 - Category-based organization
 - Image URL support

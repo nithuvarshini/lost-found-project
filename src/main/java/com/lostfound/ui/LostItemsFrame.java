@@ -85,6 +85,10 @@ public class LostItemsFrame extends JFrame {
         viewDetailsButton.addActionListener(e -> viewItemDetails());
         buttonPanel.add(viewDetailsButton);
         
+        JButton updateButton = new JButton("Update Item");
+        updateButton.addActionListener(e -> updateItem());
+        buttonPanel.add(updateButton);
+        
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
         
         mainPanel.add(topPanel, BorderLayout.NORTH);
@@ -203,6 +207,29 @@ public class LostItemsFrame extends JFrame {
         
         if (item != null) {
             new ItemDetailsDialog(this, item).setVisible(true);
+        }
+    }
+    
+    private void updateItem() {
+        int selectedRow = itemsTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                "Please select an item to update.",
+                "No Selection", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int itemId = (Integer) tableModel.getValueAt(selectedRow, 0);
+        LostItem item = lostItemDAO.getLostItemById(itemId);
+        
+        if (item != null) {
+            if (item.getUserId() != currentUser.getUserId()) {
+                JOptionPane.showMessageDialog(this,
+                    "You are not authorized to update this item.",
+                    "Authorization Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            new UpdateLostItemDialog(this, currentUser, item).setVisible(true);
         }
     }
     

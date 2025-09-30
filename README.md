@@ -175,20 +175,26 @@ src/main/java/com/lostfound/
 - **Found Items**: Click "Found Items" → "Add Found Item"
 - Fill in required fields (name, location, date)
 
-### 3. Viewing Matches
+### 3. Updating Items
+- **Update Lost Items**: Select your own lost item → "Update Item"
+- **Update Found Items**: Select your own found item → "Update Item"
+- Modify item name, category, location, or date
+- **Note**: You can only update items you created
+
+### 4. Viewing Matches
 - Auto-matches appear in "View Matches"
 - Confirm or reject matches as appropriate
 
-### 4. Creating Claims
+### 5. Creating Claims
 - Browse found items and click "Create Claim"
 - Provide details proving ownership
 - Wait for approval from item finder or admin
 
-### 5. Notifications
+### 6. Notifications
 - Check notification count in menu bar
 - View all notifications to stay updated on matches and claims
 
-### 6. Admin Functions (Admin users only)
+### 7. Admin Functions (Admin users only)
 - Access "Admin" menu for system logs
 - View all matches across the system
 - Monitor system activity

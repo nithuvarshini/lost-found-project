@@ -159,6 +159,34 @@ public class FoundItemDAO {
         return null;
     }
     
+    public boolean updateFoundItem(FoundItem item, int currentUserId) {
+        String sql = "UPDATE FoundItems SET item_name = ?, category = ?, location_found = ?, date_found = ? WHERE found_item_id = ? AND user_id = ?";
+        
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, item.getItemName());
+            stmt.setString(2, item.getCategory());
+            stmt.setString(3, item.getLocationFound());
+            stmt.setDate(4, Date.valueOf(item.getDateFound()));
+            stmt.setInt(5, item.getFoundItemId());
+            stmt.setInt(6, currentUserId);
+            
+            int rowsAffected = stmt.executeUpdate();
+            
+            if (rowsAffected == 0) {
+                throw new SecurityException("You are not authorized to update this item.");
+            }
+            
+            return rowsAffected > 0;
+            
+        } catch (SQLException e) {
+            System.err.println("Error updating found item: " + e.getMessage());
+        }
+        
+        return false;
+    }
+    
     public boolean updateItemStatus(int foundItemId, String status, int userId) {
         String sql = "CALL UpdateItemStatus('FoundItems', ?, ?, ?, @result)";
         

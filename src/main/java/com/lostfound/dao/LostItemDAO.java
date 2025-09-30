@@ -159,6 +159,34 @@ public class LostItemDAO {
         return null;
     }
     
+    public boolean updateLostItem(LostItem item, int currentUserId) {
+        String sql = "UPDATE LostItems SET item_name = ?, category = ?, last_known_location = ?, date_lost = ? WHERE item_id = ? AND user_id = ?";
+        
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            
+            stmt.setString(1, item.getItemName());
+            stmt.setString(2, item.getCategory());
+            stmt.setString(3, item.getLastKnownLocation());
+            stmt.setDate(4, Date.valueOf(item.getDateLost()));
+            stmt.setInt(5, item.getItemId());
+            stmt.setInt(6, currentUserId);
+            
+            int rowsAffected = stmt.executeUpdate();
+            
+            if (rowsAffected == 0) {
+                throw new SecurityException("You are not authorized to update this item.");
+            }
+            
+            return rowsAffected > 0;
+            
+        } catch (SQLException e) {
+            System.err.println("Error updating lost item: " + e.getMessage());
+        }
+        
+        return false;
+    }
+    
     public boolean updateItemStatus(int itemId, String status, int userId) {
         String sql = "CALL UpdateItemStatus('LostItems', ?, ?, ?, @result)";
         

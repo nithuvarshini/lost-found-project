@@ -146,6 +146,22 @@ SELECT GetUserTotalMatches(2) as total_matches;
 2. Click "View Details"
 3. **Expected**: Detailed information displayed
 
+#### Test Case 2.4: Update Own Lost Item
+1. Login as user who owns a lost item
+2. Go to "Lost Items"
+3. Select your own item
+4. Click "Update Item"
+5. Modify item name, category, location, or date
+6. Click "Update"
+7. **Expected**: Success message, changes reflected in list
+
+#### Test Case 2.5: Unauthorized Update Attempt
+1. Login as any user
+2. Go to "Lost Items"
+3. Select an item owned by another user
+4. Click "Update Item"
+5. **Expected**: Authorization error message
+
 ### 3. Found Items Management
 
 #### Test Case 3.1: Add Found Item
@@ -160,6 +176,22 @@ SELECT GetUserTotalMatches(2) as total_matches;
 3. Click "Create Claim"
 4. Provide claim details
 5. **Expected**: Claim submitted successfully
+
+#### Test Case 3.3: Update Own Found Item
+1. Login as user who owns a found item
+2. Go to "Found Items"
+3. Select your own item
+4. Click "Update Item"
+5. Modify item name, category, location, or date
+6. Click "Update"
+7. **Expected**: Success message, changes reflected in list
+
+#### Test Case 3.4: Unauthorized Update Attempt
+1. Login as any user
+2. Go to "Found Items"
+3. Select an item owned by another user
+4. Click "Update Item"
+5. **Expected**: Authorization error message
 
 ### 4. Matching System
 
@@ -295,6 +327,9 @@ SELECT * FROM Matches WHERE match_score > 80;
 - [ ] User registration and login
 - [ ] Add lost items
 - [ ] Add found items
+- [ ] Update lost items (own items only)
+- [ ] Update found items (own items only)
+- [ ] Authorization checks for updates
 - [ ] Search functionality
 - [ ] Auto-matching system
 - [ ] Claims creation and management
